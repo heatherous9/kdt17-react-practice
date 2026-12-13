@@ -2,23 +2,49 @@ import { useState } from "react";
 import "./TrafficLight.css";
 
 function TrafficLight() {
-  //상태 및 이벤트 함수 작성
+  const [trafficlight, setTrafficlight] = useState("red");
+  const messages = {
+    red: "멈추세요!",
+    yellow: "주의하세요!",
+    green: "출발하세요!",
+  };
+  function changeLight() {
+    if (trafficlight === "red") {
+      setTrafficlight("yellow");
+    } else if (trafficlight === "yellow") {
+      setTrafficlight("green");
+    } else if (trafficlight === "green") {
+      setTrafficlight("red");
+    }
+  }
+
+  function TrafficReset() {
+    setTrafficlight("red");
+  }
 
   return (
     <main className="traffic-app">
       <h1>TRAFFIC LIGHT</h1>
-
       <div className="traffic-light">
-        <div className="light red active"></div>
-        <div className="light yellow"></div>
-        <div className="light green"></div>
+        <div
+          className={`light red ${trafficlight === "red" ? "active" : ""}`}
+        ></div>
+        <div
+          className={`light yellow ${trafficlight === "yellow" ? "active" : ""}`}
+        ></div>
+        <div
+          className={`light green ${trafficlight === "green" ? "active" : ""}`}
+        ></div>
       </div>
-
-      <p className="message">멈추세요!</p>
+      <p className={`message text-${trafficlight}`}>{messages[trafficlight]}</p>
 
       <div className="actions">
-        <button type="button">신호 변경하기</button>
-        <button type="button">초기화</button>
+        <button type="button" onClick={changeLight}>
+          신호 변경하기
+        </button>
+        <button type="button" onClick={TrafficReset}>
+          초기화
+        </button>
       </div>
     </main>
   );
